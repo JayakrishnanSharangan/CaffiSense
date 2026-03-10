@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="dashboard-grid">
+    <div class="stats-row" style="display: flex; gap: 20px; margin-bottom: 40px;">
+        <div class="card stat-card" style="flex: 1; text-align: center;">
+            <h3>Total Intake</h3>
+            <div class="stat-value">{{ total }} mg</div>
+        </div>
+        <div class="card stat-card" style="flex: 1; text-align: center;">
+            <h3>Daily Limit</h3>
+            <div class="stat-value" style="color: var(--accent-silver);">{{ limit }} mg</div>
+            <div style="font-size: 0.9rem; color: #bbb; margin-top: 5px; font-weight: 500;">Based on: <span
+                    style="color: var(--accent-green);">{{ tolerance }}</span></div>
+        </div>
+    </div>
+
+    <div class="actions" style="margin-bottom: 30px;">
+        <div class="card">
+            <h2 style="margin-top: 0; margin-bottom: 20px;">Log Consumption</h2>
+            <form method="POST" action="{{ url_for('intake.intake') }}"
+                style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">SELECT
+                        SOURCE</label>
+                    <select id="drinkSelect" onchange="updateDrinkDetails()"
+                        style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
+                        <option value="" disabled selected>Select from Arsenal...</option>
+                        {% for drink in drinks %}
+                        <option value="{{ drink.name }}" data-caffeine="{{ drink.caffeine_mg }}">{{ drink.name }}
+                            ({{ drink.caffeine_mg }}mg)</option>
+                        {% endfor %}
+                        <option value="custom">Custom Entry</option>
+                    </select>
+                </div>
+
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">DRINK
+                        NAME</label>
+                    <input type="text" name="source" id="drinkName" placeholder="e.g. Monster Original" required
+                        style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
+                </div>
+
+                <div style="flex: 0 0 100px;">
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">CAFFEINE
+                        (MG)</label>
+                    <input type="number" name="caffeine_mg" id="caffeineAmount" placeholder="160" required
+                        style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
+                </div>
+
+                <button type="submit" class="btn-monster" style="padding: 12px 24px; height: 42px;">LOG IT</button>
+            </form>
+
+            <script>
+                function updateDrinkDetails() {
+                    const select = document.getElementById('drinkSelect');
+                    const nameInput = document.getElementById('drinkName');
+                    const caffeineInput = document.getElementById('caffeineAmount');
+
+                    if (select.value === 'custom') {
+                        nameInput.value = '';
+                        caffeineInput.value = '';
+                        nameInput.focus();
+                    } else {
+                        const option = select.options[select.selectedIndex];
+                        nameInput.value = option.value;
+                        caffeineInput.value = option.getAttribute('data-caffeine');
+                    }
+                }
+            </script>
+        </div>
+    </div>
+
+
+    <div class="card">
+        <h3>Intake History</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for log in history %}
+            <li style="padding: 10px 0; border-bottom: 1px solid #333; display: flex; justify-content: space-between;">
+                <span>{{ log.source }}</span>
+                <span style="color: #888;">{{ log.caffeine_mg }} mg <small style="margin-left: 10px;">{{
+                        log.timestamp.strftime('%H:%M') }}</small></span>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

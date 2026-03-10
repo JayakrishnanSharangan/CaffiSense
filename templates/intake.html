@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="nav">
+        <div class="brand">CAFFISENSE ☕</div>
+        <a href="/">← Back to Dashboard</a>
+    </div>
+
+    <div class="card">
+        <h2>Log Caffeine Intake</h2>
+        <form method="POST">
+            <input type="text" name="source" placeholder="Source (e.g., Coffee, Energy Drink)" required>
+            <input type="number" step="0.1" name="caffeine" placeholder="Caffeine (mg)" required>
+            <button type="submit">Log Intake</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

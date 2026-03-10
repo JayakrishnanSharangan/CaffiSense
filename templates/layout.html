@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaffiSense</title>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="background-effects"></div>
+
+    <nav class="container">
+        <div class="nav-tabs">
+            <a href="{{ url_for('dashboard.home') }}"
+                class="nav-link {% if request.endpoint == 'dashboard.home' %}active{% endif %}">DASHBOARD</a>
+            <a href="{{ url_for('loadout.catalog') }}"
+                class="nav-link {% if request.endpoint == 'loadout.catalog' %}active{% endif %}">LOADOUT</a>
+            <a href="{{ url_for('health.tips') }}"
+                class="nav-link {% if request.endpoint == 'health.tips' %}active{% endif %}">HEALTH</a>
+            <a href="{{ url_for('knowledge.daily') }}"
+                class="nav-link {% if request.endpoint == 'knowledge.daily' %}active{% endif %}">INTEL</a>
+            <a href="{{ url_for('auth.logout_confirm') }}" class="nav-link" style="color: #ff3333;">LOGOUT</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+        // Smooth scroll and micro-interactions script can go here
+    </script>
+</body>
+
+</html>

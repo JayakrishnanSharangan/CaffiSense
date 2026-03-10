@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>Register for CaffiSense</h2>
+        {% if error %}
+        <div
+            style="background-color: #ff4444; color: white; padding: 10px; border-radius: 4px; margin-bottom: 10px; text-align: center;">
+            {{ error }}
+        </div>
+        {% endif %}
+        <form method="POST">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="number" name="age" placeholder="Age" required>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <input type="number" name="weight" placeholder="Weight (kg)" required step="0.1" style="flex: 1;">
+                <input type="number" name="height" placeholder="Height (cm)" required style="flex: 1;">
+            </div>
+
+            <select name="sensitivity" required
+                style="width: 100%; padding: 10px; margin-top: 10px; background: rgba(0,0,0,0.5); color: white; border: 1px solid #333; border-radius: 4px;">
+                <option value="" disabled selected>Select Caffeine Sensitivity</option>
+                <option value="low">Low (High Tolerance)</option>
+                <option value="normal">Normal</option>
+                <option value="high">High (Sensitive)</option>
+            </select>
+
+            <select name="activity_level" required
+                style="width: 100%; padding: 10px; margin-top: 10px; background: rgba(0,0,0,0.5); color: white; border: 1px solid #333; border-radius: 4px;">
+                <option value="" disabled selected>Select Activity Level</option>
+                <option value="low">Low (Sedentary)</option>
+                <option value="moderate">Moderate (Active)</option>
+                <option value="high">High (Athlete)</option>
+            </select>
+            <input type="password" name="password" placeholder="Password" required style="margin-top: 10px;">
+            <button type="submit">Register</button>
+        </form>
+        <p style="margin-top: 20px; text-align: center;">
+            Already have an account? <a href="/login">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

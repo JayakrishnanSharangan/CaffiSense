@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="height: 80vh; display: flex; align-items: center; justify-content: center;">
+    <div class="card" style="text-align: center; border: 2px solid #ff3333; max-width: 500px; padding: 40px;">
+        <h1 style="color: #ff3333; margin-top: 0; font-size: 2.5rem;">ABORT MISSION?</h1>
+        <p style="font-size: 1.2rem; color: #ccc; margin-bottom: 30px;">
+            Are you sure you want to disconnect? Your caffeine levels will no longer be monitored properly.
+        </p>
+
+        <div style="display: flex; gap: 20px; justify-content: center;">
+            <a href="{{ url_for('auth.logout') }}" class="btn-monster"
+                style="background: transparent; border: 1px solid #ff3333; color: #ff3333;">
+                CONFIRM ABORT
+            </a>
+            <a href="{{ url_for('dashboard.home') }}" class="btn-monster">
+                STAY CONNECTED
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
