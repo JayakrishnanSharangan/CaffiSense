@@ -18,11 +18,13 @@
             <a href="{{ url_for('dashboard.home') }}"
                 class="nav-link {% if request.endpoint == 'dashboard.home' %}active{% endif %}">DASHBOARD</a>
             <a href="{{ url_for('loadout.catalog') }}"
-                class="nav-link {% if request.endpoint == 'loadout.catalog' %}active{% endif %}">LOADOUT</a>
+                class="nav-link {% if request.endpoint == 'loadout.catalog' %}active{% endif %}">ARSENAL</a>
             <a href="{{ url_for('health.tips') }}"
-                class="nav-link {% if request.endpoint == 'health.tips' %}active{% endif %}">HEALTH</a>
+                class="nav-link {% if request.endpoint == 'health.tips' %}active{% endif %}">INTEGRITY</a>
             <a href="{{ url_for('knowledge.daily') }}"
-                class="nav-link {% if request.endpoint == 'knowledge.daily' %}active{% endif %}">INTEL</a>
+                class="nav-link {% if request.endpoint == 'knowledge.daily' %}active{% endif %}">OPS</a>
+            <a href="{{ url_for('settings.index') }}"
+                class="nav-link {% if request.endpoint == 'settings.index' %}active{% endif %}">BIO-CAL</a>
             <a href="{{ url_for('auth.logout_confirm') }}" class="nav-link" style="color: #ff3333;">LOGOUT</a>
         </div>
     </nav>

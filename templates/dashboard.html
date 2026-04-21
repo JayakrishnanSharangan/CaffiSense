@@ -1,88 +1,170 @@
 {% extends "layout.html" %}
 {% block content %}
 <div class="dashboard-grid">
+    <!-- AI BIOMETRIC SYSTEM OVERLAY -->
+    <div class="card biometric-header" style="display: flex; align-items: center; gap: 30px; margin-bottom: 30px; overflow: hidden; position: relative; min-height: 180px;">
+        <div class="bio-avatar-container" style="position: relative; width: 150px; height: 150px; flex-shrink: 0;">
+            <div class="bio-avatar" style="width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid var(--neon-green); box-shadow: var(--neon-glow); background: #000; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2;">
+                <img id="systemAvatar" src="/static/images/bio/optimal.png" alt="" style="width: 100%; height: 100%; object-fit: cover;">
+                <!-- Fallback pulse if image fails -->
+                <div class="pulse-overlay" style="position: absolute; width: 80%; height: 80%; border-radius: 50%; border: 2px solid var(--neon-green); opacity: 0.2; animation: pulse-glow 2s infinite;"></div>
+            </div>
+        </div>
+        <div style="flex: 1;">
+            <h2 style="margin: 0; font-size: 0.8rem; color: var(--neon-green); letter-spacing: 0.5em; opacity: 0.7;">CENTRAL BIO-MONITOR</h2>
+            <h1 style="margin: 5px 0; font-size: 2.5rem; font-family: var(--font-heading);">SYSTEM STATUS: <span id="systemStatusText" style="color: var(--neon-green);">CALIBRATED</span></h1>
+            <p id="systemMessage" style="color: #888; font-family: var(--font-body); font-size: 0.9rem; line-height: 1.4;">No immediate threat detected. System integrity at 100%.</p>
+        </div>
+        <div class="real-time-pulse" style="text-align: right; min-width: 200px;">
+            <h3 style="font-size: 0.7rem; color: #555; letter-spacing: 2px;">SERUM CONCENTRATION</h3>
+            <div id="liveDecay" class="stat-value" style="font-size: 2.5rem; text-shadow: var(--neon-glow);">{{ total }} mg</div>
+        </div>
+    </div>
+
     <div class="stats-row" style="display: flex; gap: 20px; margin-bottom: 40px;">
         <div class="card stat-card" style="flex: 1; text-align: center;">
-            <h3>Total Intake</h3>
-            <div class="stat-value">{{ total }} mg</div>
+            <h3>FUEL LOAD</h3>
+            <div id="fuelLoadDisplay" class="stat-value">{{ total }} mg</div>
         </div>
         <div class="card stat-card" style="flex: 1; text-align: center;">
-            <h3>Daily Limit</h3>
+            <h3>THRESHOLD CEILING</h3>
             <div class="stat-value" style="color: var(--accent-silver);">{{ limit }} mg</div>
-            <div style="font-size: 0.9rem; color: #bbb; margin-top: 5px; font-weight: 500;">Based on: <span
-                    style="color: var(--accent-green);">{{ tolerance }}</span></div>
         </div>
     </div>
 
     <div class="actions" style="margin-bottom: 30px;">
         <div class="card">
-            <h2 style="margin-top: 0; margin-bottom: 20px;">Log Consumption</h2>
+            <h2 style="margin-top: 0; margin-bottom: 20px;">FUEL DEPLOYMENT</h2>
             <form method="POST" action="{{ url_for('intake.intake') }}"
                 style="display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 200px;">
-                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">SELECT
-                        SOURCE</label>
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">SELECT ARSENAL</label>
                     <select id="drinkSelect" onchange="updateDrinkDetails()"
-                        style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
-                        <option value="" disabled selected>Select from Arsenal...</option>
+                        style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px; font-family: var(--font-body);">
+                        <option value="" disabled selected>Identify Fuel Source...</option>
                         {% for drink in drinks %}
-                        <option value="{{ drink.name }}" data-caffeine="{{ drink.caffeine_mg }}">{{ drink.name }}
-                            ({{ drink.caffeine_mg }}mg)</option>
+                        <option value="{{ drink.name }}" data-caffeine="{{ drink.caffeine_mg }}">{{ drink.name }} ({{ drink.caffeine_mg }}mg)</option>
                         {% endfor %}
-                        <option value="custom">Custom Entry</option>
+                        <option value="custom">EXTERNAL SOURCE</option>
                     </select>
                 </div>
 
                 <div style="flex: 1; min-width: 200px;">
-                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">DRINK
-                        NAME</label>
-                    <input type="text" name="source" id="drinkName" placeholder="e.g. Monster Original" required
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">DESIGNATION</label>
+                    <input type="text" name="source" id="drinkName" placeholder="e.g. Monster Ultra" required
                         style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
                 </div>
 
                 <div style="flex: 0 0 100px;">
-                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">CAFFEINE
-                        (MG)</label>
+                    <label style="color: #888; font-size: 0.8rem; display: block; margin-bottom: 5px;">DOSAGE (MG)</label>
                     <input type="number" name="caffeine_mg" id="caffeineAmount" placeholder="160" required
                         style="width: 100%; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid #333; color: white; border-radius: 4px;">
                 </div>
 
-                <button type="submit" class="btn-monster" style="padding: 12px 24px; height: 42px;">LOG IT</button>
+                <button type="submit" class="btn-monster" style="padding: 12px 24px; height: 44px;">ENGAGE</button>
             </form>
-
-            <script>
-                function updateDrinkDetails() {
-                    const select = document.getElementById('drinkSelect');
-                    const nameInput = document.getElementById('drinkName');
-                    const caffeineInput = document.getElementById('caffeineAmount');
-
-                    if (select.value === 'custom') {
-                        nameInput.value = '';
-                        caffeineInput.value = '';
-                        nameInput.focus();
-                    } else {
-                        const option = select.options[select.selectedIndex];
-                        nameInput.value = option.value;
-                        caffeineInput.value = option.getAttribute('data-caffeine');
-                    }
-                }
-            </script>
         </div>
     </div>
 
 
     <div class="card">
-        <h3>Intake History</h3>
+        <h3>LOAD DEPLOYMENT HISTORY</h3>
         <ul style="list-style: none; padding: 0;">
             {% for log in history %}
-            <li style="padding: 10px 0; border-bottom: 1px solid #333; display: flex; justify-content: space-between;">
-                <span>{{ log.source }}</span>
-                <span style="color: #888;">{{ log.caffeine_mg }} mg <small style="margin-left: 10px;">{{
-                        log.timestamp.strftime('%H:%M') }}</small></span>
+            <li class="history-item" data-mg="{{ log.caffeine_mg }}" data-time="{{ log.timestamp.strftime('%Y-%m-%dT%H:%M:%S') }}" style="padding: 12px 0; border-bottom: 1px solid #222; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-family: var(--font-heading); color: var(--accent-silver);">{{ log.source }}</span>
+                <span style="color: #555; font-size: 0.9rem;">{{ log.caffeine_mg }} mg <small style="margin-left: 10px; opacity: 0.5;">{{ log.timestamp.strftime('%H:%M') }}</small></span>
             </li>
             {% endfor %}
         </ul>
     </div>
 
 </div>
+
+<script>
+    // Real-time Power Decay Engine
+    function updateLiveStatus() {
+        const historyItems = document.querySelectorAll('.history-item');
+        let currentSerum = 0;
+        let totalRawIntake = 0;
+        const now = new Date();
+        const halfLifeHours = 5; // Average half-life
+
+        historyItems.forEach(item => {
+            const mg = parseFloat(item.getAttribute('data-mg'));
+            const time = new Date(item.getAttribute('data-time'));
+            
+            // Raw intake today
+            totalRawIntake += mg;
+
+            const hoursPassed = (now - time) / (1000 * 60 * 60);
+            
+            // Radioactive decay formula: N(t) = N0 * (0.5)^(t/half-life)
+            const decayedMg = mg * Math.pow(0.5, hoursPassed / halfLifeHours);
+            if (hoursPassed >= 0) currentSerum += decayedMg;
+        });
+
+        const liveDisplay = document.getElementById('liveDecay');
+        liveDisplay.innerText = currentSerum.toFixed(2) + ' mg';
+
+        const fuelDisplay = document.getElementById('fuelLoadDisplay');
+        fuelDisplay.innerText = totalRawIntake.toFixed(1) + ' mg';
+
+        // Update Visual State
+        const statusText = document.getElementById('systemStatusText');
+        const systemMessage = document.getElementById('systemMessage');
+        const avatar = document.getElementById('systemAvatar');
+        const limit = {{ limit }};
+
+        // Logic check: Raw intake vs Current serum
+        if (totalRawIntake > limit) {
+            fuelDisplay.style.color = '#ff3333';
+            fuelDisplay.style.textShadow = '0 0 10px rgba(255, 51, 51, 0.5)';
+        } else {
+            fuelDisplay.style.color = 'var(--neon-green)';
+            fuelDisplay.style.textShadow = 'var(--neon-glow)';
+        }
+
+        if (currentSerum > limit) {
+           statusText.innerText = 'OVERCLOCKED';
+           statusText.style.color = '#ff3333';
+           systemMessage.innerText = 'CRITICAL: Serum concentration exceeded safety parameters. Cease all fuel deployment immediately.';
+           avatar.src = "/static/images/bio/toxic.png";
+        } else if (totalRawIntake > limit) {
+           statusText.innerText = 'LIMIT REACHED';
+           statusText.style.color = '#ffcc00';
+           systemMessage.innerText = 'Total fuel load has reached terminal threshold. System is processing current load. Recommend cooling period.';
+           avatar.src = "/static/images/bio/highload.png";
+        } else if (currentSerum > limit * 0.7) {
+           statusText.innerText = 'HIGH LOAD';
+           statusText.style.color = '#ff9900';
+           systemMessage.innerText = 'System approaching performance peak. Bio-load is within upper safe margin.';
+           avatar.src = "/static/images/bio/highload.png";
+        } else {
+           statusText.innerText = 'OPTIMAL';
+           statusText.style.color = 'var(--neon-green)';
+           systemMessage.innerText = 'System integrity confirmed. Bio-metrics stable. Optimal performance state active.';
+           avatar.src = "/static/images/bio/optimal.png";
+        }
+    }
+
+    setInterval(updateLiveStatus, 1000);
+    updateLiveStatus();
+
+    function updateDrinkDetails() {
+        const select = document.getElementById('drinkSelect');
+        const nameInput = document.getElementById('drinkName');
+        const caffeineInput = document.getElementById('caffeineAmount');
+
+        if (select.value === 'custom') {
+            nameInput.value = '';
+            caffeineInput.value = '';
+            nameInput.focus();
+        } else {
+            const option = select.options[select.selectedIndex];
+            nameInput.value = option.value;
+            caffeineInput.value = option.getAttribute('data-caffeine');
+        }
+    }
+</script>
 {% endblock %}

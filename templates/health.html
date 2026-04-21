@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
 <div class="container">
-    <h1 style="text-align: center; margin-bottom: 30px; text-shadow: var(--neon-glow);">SYSTEM DIAGNOSTICS</h1>
+    <h1 style="text-align: center; margin-bottom: 30px; text-shadow: var(--neon-glow);">SYSTEM INTEGRITY</h1>
 
     <!-- MAIN STATUS CARD -->
     <div class="card"
@@ -16,7 +16,7 @@
     <div class="dashboard-grid">
         <!-- TOLERANCE PREDICTOR -->
         <div class="card" style="border: 1px solid var(--accent-blue);">
-            <h3>Tolerance Limit</h3>
+            <h3>TERMINAL THRESHOLD</h3>
             <div style="display: flex; justify-content: space-between; align-items: flex-end;">
                 <span class="stat-value" style="font-size: 3rem; color: var(--accent-blue);">{{ analysis.tolerance
                     }}</span>
@@ -25,7 +25,7 @@
             <div style="margin-top: 15px;">
                 <div
                     style="display: flex; justify-content: space-between; font-size: 0.8rem; color: #aaa; margin-bottom: 5px;">
-                    <span>Current: {{ analysis.daily_intake }}</span>
+                    <span>Bio-Load: {{ analysis.daily_intake }}</span>
                     <span>{{ (analysis.daily_intake / analysis.tolerance * 100)|round|int }}%</span>
                 </div>
                 <div style="background: #333; height: 10px; border-radius: 5px; overflow: hidden;">
@@ -34,12 +34,12 @@
                     </div>
                 </div>
             </div>
-            <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">Individual "Jitter Point" Prediction</p>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 10px;">Estimated Neural Limit</p>
         </div>
 
         <!-- LOAD METRICS -->
         <div class="card">
-            <h3>Caffeine Load</h3>
+            <h3>NEURAL OVERLOAD</h3>
             <div style="display: flex; justify-content: space-between; align-items: flex-end;">
                 <span class="stat-value" style="font-size: 3rem;">{{ analysis.load }}</span>
                 <span style="color: #888; margin-bottom: 10px;">mg/kg</span>
@@ -49,12 +49,12 @@
                     style="background: linear-gradient(90deg, #00ff00, #ffcc00, #ff0000); width: {{ (analysis.load / 10) * 100 }}%; height: 100%;">
                 </div>
             </div>
-            <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Optimal Zone: 3.0 - 6.0 mg/kg</p>
+            <p style="font-size: 0.8rem; color: #888; margin-top: 5px;">Optimal Threshold: 3.0 - 6.0 mg/kg</p>
         </div>
 
         <!-- SLEEP FORECAST -->
         <div class="card">
-            <h3>Sleep Disruption Prob.</h3>
+            <h3>STASIS DISRUPTION</h3>
             <div style="text-align: center;">
                 <span class="stat-value"
                     style="font-size: 3rem; color: {% if analysis.sleep_risk > 50 %}#ff3333{% else %}#00ff00{% endif %};">
@@ -67,11 +67,11 @@
 
     <!-- TACTICAL ADVICE -->
     <div class="card" style="margin-top: 30px;">
-        <h3>Tactical Advice</h3>
+        <h3>MISSION BRIEFING</h3>
         <ul style="list-style: none; padding: 0;">
             {% for advice in analysis.advice %}
             <li style="padding: 15px; border-bottom: 1px solid #333; display: flex; align-items: center; gap: 15px;">
-                <span style="font-size: 1.5rem;">💡</span>
+                <span style="font-size: 1.5rem;">⚡</span>
                 <span style="font-size: 1.1rem;">{{ advice }}</span>
             </li>
             {% endfor %}
@@ -81,18 +81,16 @@
     <!-- General Tips Section -->
     <h2
         style="margin-top: 40px; border-bottom: 1px solid #333; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
-        TACTICAL TIPS
-        <a href="{{ url_for('health.tips') }}"
-            style="font-size: 0.8rem; background: #333; padding: 5px 10px; border-radius: 5px; color: white; text-decoration: none;">REFRESH
-            ↻</a>
+        SYSTEM PROTOCOLS
     </h2>
     <div
         style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
         {% for tip in tips %}
-        <div class="card" style="border-left: 3px solid var(--accent-green);">
+        <div class="card" style="border-left: 3px solid var(--neon-green);">
             <p style="color: #ccc; font-size: 0.9rem;">{{ tip }}</p>
         </div>
         {% endfor %}
     </div>
 </div>
 {% endblock %}
+ck %}

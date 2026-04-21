@@ -1,36 +1,50 @@
 {% extends "layout.html" %}
 {% block content %}
 <div class="container">
-    <h1 style="text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px var(--neon-green);">LOADOUT</h1>
+    <h1 style="text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px var(--neon-green);">ARSENAL</h1>
 
     <h2 style="color: var(--accent-silver); border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">
-        VERIFIED ARSENAL</h2>
+        VERIFIED FUEL SOURCES</h2>
 
     <div class="drinks-grid"
         style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px;">
         {% for drink in local_drinks %}
-        <div class="card drink-card" style="position: relative; overflow: hidden; height: 350px;">
+        <div class="card drink-card" style="position: relative; overflow: hidden; height: 380px; padding: 0; display: flex; flex-direction: column;">
             <div class="drink-image"
-                style="height: 200px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%); background-color: #000;">
-                <img src="{{ drink.image_url }}" alt="{{ drink.name }}"
-                    style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.3s ease;"
-                    onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1.0)'"
-                    onerror="this.onerror=null;this.src='https://placehold.co/400x600/222/FFF?text={{ drink.name |  urlencode }}';">
+                style="height: 220px; display: flex; align-items: center; justify-content: center; background: #000; border-bottom: 1px solid rgba(255,255,255,0.05); position: relative;">
+                {% if drink.image_url and drink.image_url.startswith('/static') %}
+                <img src="{{ drink.image_url }}" 
+                    alt="{{ drink.name }}"
+                    style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.5s ease; position: relative; z-index: 2;"
+                    onmouseover="this.style.transform='scale(1.1) rotate(2deg)'" onmouseout="this.style.transform='scale(1.0) rotate(0deg)'">
+                {% else %}
+                <img src="https://pollinations.ai/p/professional%20product%20shot%20of%20a%20futuristic%20{{ drink.name | urlencode }}%20energy%20drink%20can%20cinematic%20lighting%20neon%20accents%20black%20background?width=400&height=400&nologo=true&seed={{ drink.id }}" 
+                    alt="{{ drink.name }}"
+                    style="width: 100%; height: 100%; object-fit: cover; opacity: 0.9; transition: transform 0.5s ease; position: relative; z-index: 2;"
+                    onmouseover="this.style.transform='scale(1.1) rotate(2deg)'" onmouseout="this.style.transform='scale(1.0) rotate(0deg)'">
+                {% endif %}
+                
+                <!-- Skeleton loader/fallback -->
+                <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #333; font-family: var(--font-heading); background: linear-gradient(45deg, #050505, #111);">
+                    SCANNING...
+                </div>
             </div>
-            <div class="drink-info" style="padding-top: 15px;">
-                <h3 style="font-size: 1.2rem; margin-bottom: 5px;">{{ drink.name }}</h3>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                    <span style="color: var(--neon-green); font-weight: bold; font-family:var(--font-heading);">{{
-                        drink.caffeine_mg }}mg</span>
-                    <span style="font-size: 0.8rem; color: #888;">{{ drink.volume_ml }}ml</span>
+            
+            <div class="drink-info" style="padding: 20px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                   <h3 style="font-size: 1.1rem; margin-bottom: 5px; color: #fff; letter-spacing: 1px;">{{ drink.name }}</h3>
+                   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                       <span style="color: var(--neon-green); font-weight: 900; font-family:var(--font-heading); font-size: 1.2rem;">{{ drink.caffeine_mg }}mg</span>
+                       <span style="font-size: 0.7rem; color: #555; font-family: var(--font-body); letter-spacing: 1px;">{{ drink.volume_ml }}ML UNIT</span>
+                   </div>
                 </div>
 
                 <form action="{{ url_for('intake.intake') }}" method="POST">
                     <input type="hidden" name="source" value="{{ drink.name }}">
                     <input type="hidden" name="caffeine_mg" value="{{ drink.caffeine_mg }}">
                     <button type="submit" class="btn-monster"
-                        style="width: 100%; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;">
-                        QUICK LOG <span style="font-size: 1.2rem;">+</span>
+                        style="width: 100%; font-size: 0.8rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px;">
+                        DEPLOY LOAD <span style="font-size: 1.2rem;">⇗</span>
                     </button>
                 </form>
             </div>
@@ -38,11 +52,4 @@
         {% endfor %}
     </div>
 </div>
-
-<script>
-    // Simple client-side search listener (Skeleton)
-    document.getElementById('drinkSearch').addEventListener('input', function (e) {
-        // Planning to call /drinks/search API here
-    });
-</script>
 {% endblock %}

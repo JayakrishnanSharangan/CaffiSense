@@ -1,7 +1,7 @@
 {% extends "layout.html" %}
 {% block content %}
 <div class="container" style="max-width: 800px;">
-    <h1 style="text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px var(--neon-green);">SYSTEM CONFIG</h1>
+    <h1 style="text-align: center; margin-bottom: 40px; text-shadow: 0 0 10px var(--neon-green);">BIO-CALIBRATION</h1>
 
     <!-- Flash Messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
@@ -20,63 +20,63 @@
     <div class="dashboard-grid">
         <!-- Profile Config -->
         <div class="card">
-            <h3>Bio-Metrics</h3>
+            <h3>PHYSIOLOGICAL STATS</h3>
             <form method="POST">
                 <input type="hidden" name="update_profile" value="1">
 
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; color: #888; margin-bottom: 5px;">Weight (kg)</label>
+                    <label style="display: block; color: #888; margin-bottom: 5px;">Mass (kg)</label>
                     <input type="number" name="weight" value="{{ user.weight }}"
                         style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white;">
                 </div>
 
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; color: #888; margin-bottom: 5px;">Height (cm)</label>
+                    <label style="display: block; color: #888; margin-bottom: 5px;">Scale (cm)</label>
                     <input type="number" name="height" value="{{ user.height }}"
                         style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white;">
                 </div>
 
                 <div style="margin-bottom: 15px;">
-                    <label style="display: block; color: #888; margin-bottom: 5px;">Sensitivity</label>
+                    <label style="display: block; color: #888; margin-bottom: 5px;">Neural Sensitivity</label>
                     <select name="sensitivity"
                         style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white;">
                         <option value="low" {% if user.sensitivity=='low' %}selected{% endif %}>Low (High Tolerance)
                         </option>
-                        <option value="normal" {% if user.sensitivity=='normal' %}selected{% endif %}>Normal</option>
-                        <option value="high" {% if user.sensitivity=='high' %}selected{% endif %}>High (Sensitive)
+                        <option value="normal" {% if user.sensitivity=='normal' %}selected{% endif %}>Baseline</option>
+                        <option value="high" {% if user.sensitivity=='high' %}selected{% endif %}>High (Hyper-Sensitive)
                         </option>
                     </select>
                 </div>
 
                 <div style="margin-bottom: 25px;">
-                    <label style="display: block; color: #888; margin-bottom: 5px;">Activity Level</label>
+                    <label style="display: block; color: #888; margin-bottom: 5px;">Activity Index</label>
                     <select name="activity_level"
                         style="width: 100%; padding: 10px; background: #222; border: 1px solid #444; color: white;">
-                        <option value="low" {% if user.activity_level=='low' %}selected{% endif %}>Low (Sedentary)
+                        <option value="low" {% if user.activity_level=='low' %}selected{% endif %}>Standard (Sedentary)
                         </option>
-                        <option value="moderate" {% if user.activity_level=='moderate' %}selected{% endif %}>Moderate
-                            (Active)</option>
-                        <option value="high" {% if user.activity_level=='high' %}selected{% endif %}>High (Athlete)
+                        <option value="moderate" {% if user.activity_level=='moderate' %}selected{% endif %}>Active
+                        </option>
+                        <option value="high" {% if user.activity_level=='high' %}selected{% endif %}>Elite (Athlete)
                         </option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn-monster" style="width: 100%;">UPDATE CONFIG</button>
+                <button type="submit" class="btn-monster" style="width: 100%;">SAVE CALIBRATION</button>
             </form>
         </div>
 
         <!-- Danger Zone -->
         <div class="card" style="border: 1px solid red;">
-            <h3 style="color: red;">Danger Zone</h3>
+            <h3 style="color: red;">WIPE PROTOCOL</h3>
             <p style="color: #888; font-size: 0.9rem; margin-bottom: 20px;">
-                Resetting your intake history is irreversible. All logged drinks will be wiped from the database.
+                Resetting your fuel history is irreversible. All intel will be purged from the core.
             </p>
 
-            <form method="POST" onsubmit="return confirm('WARNING: This will wipe all your data. Are you sure?');">
+            <form method="POST" onsubmit="return confirm('WARNING: PURGE PROTOCOL WILL WIPE ALL DATA. PROCEED?');">
                 <input type="hidden" name="reset_history" value="1">
                 <button type="submit"
-                    style="width: 100%; padding: 10px; background: rgba(255,0,0,0.2); border: 1px solid red; color: red; cursor: pointer; font-weight: bold;">
-                    NUCLEAR RESET
+                    style="width: 100%; padding: 10px; background: rgba(255,0,0,0.2); border: 1px solid red; color: red; cursor: pointer; font-weight: bold; font-family: var(--font-heading);">
+                    PURGE ALL DATA
                 </button>
             </form>
         </div>

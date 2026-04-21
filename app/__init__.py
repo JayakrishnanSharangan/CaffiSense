@@ -25,6 +25,7 @@ def create_app():
     from app.routes.health import health_bp
     from app.routes.knowledge import knowledge_bp
     from app.routes.loadout import loadout_bp
+    from app.routes.settings import settings_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(dashboard_bp)
@@ -32,5 +33,6 @@ def create_app():
     app.register_blueprint(health_bp)
     app.register_blueprint(knowledge_bp)
     app.register_blueprint(loadout_bp)
+    app.register_blueprint(settings_bp)
 
     return app
